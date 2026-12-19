@@ -1,159 +1,205 @@
-/* Pura Perla advisor – change the colours here to match the shop exactly */
+/* Pura Perla advisor.
+   Light values are measured on puraperla.mk. Dark mode is built from their teal (#04626c). */
 :root {
-  --bg: #f7f3ee;
-  --card: #ffffff;
-  --text: #3b3a36;
-  --muted: #7a766e;
-  --accent: #6f8f72;       /* sage green */
-  --accent-dark: #567259;
-  --line: #e6dfd5;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #232323;
+  --muted: #666666;
+  --accent: #04626c;          /* teal: hover colour of their cart button */
+  --accent-text: #04626c;     /* teal used for text and borders */
+  --orange: #f0a945;          /* their orange: Promotions, cart button, link hover */
+  --on-orange: #232323;
+  --tint: #eaf3f4;
+  --footer-bg: #f9fcfc;
+  --line: #e6e6e6;
   --error: #b3473d;
   --radius: 14px;
-  --font-body: "Montserrat", Arial, sans-serif;
-  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font: Poppins, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #031c20;
+  --surface: #062a30;
+  --text: #e8f1f2;
+  --muted: #a3bfc3;
+  --accent: #04626c;
+  --accent-text: #4cc3cf;     /* lighter teal so it is readable on dark */
+  --tint: rgba(76, 195, 207, 0.13);
+  --footer-bg: #021518;
+  --line: #0f4a52;
+  --error: #ff9a8f;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
+  font-family: var(--font);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
 }
 
-.site-header { background: #fff; border-bottom: 1px solid var(--line); text-align: center; padding: 14px 16px; }
-.logo { height: 54px; width: auto; max-width: 80%; }
+/* ---------- Header (176px tall on their site, logo 200x59 centred) ---------- */
+.site-header { position: relative; background: var(--bg); text-align: center; padding: 14px 0 0; }
+.logo-link { display: inline-block; }
+.logo { width: 200px; height: 59px; max-width: 80%; object-fit: contain; }
+:root[data-theme="dark"] .logo-link { background: #fff; border-radius: 12px; padding: 6px 14px; }
+
+.header-tools { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 14px; }
+.lang-switch { display: flex; gap: 4px; }
+.tool-btn {
+  font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+  background: transparent; color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 12px; cursor: pointer;
+}
+.tool-btn:hover { border-color: var(--accent-text); color: var(--accent-text); }
+.tool-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.theme-btn { font-size: 15px; line-height: 1; padding: 6px 11px; }
+
+@media (min-width: 760px) {
+  .site-header { padding-top: 29px; }
+  .header-tools { position: absolute; top: 29px; right: 24px; margin: 0; }
+}
+
+/* ---------- Navigation (items padded 20px 15px, centred, as on their site) ---------- */
+.shop-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; margin-top: 30px; min-height: 58px; background: var(--bg); }
+.shop-nav a { padding: 20px 15px; color: var(--muted); font-size: 14px; font-weight: 400; letter-spacing: 0.5px; line-height: 17.5px; text-decoration: none; text-transform: capitalize; }
+.shop-nav a:hover, .shop-nav a:focus-visible, .shop-nav a:active { color: var(--orange); }
+.shop-nav a.promo { background: var(--orange); color: var(--on-orange); padding: 5px; margin: 0 10px; }
+.shop-nav a.promo:hover, .shop-nav a.promo:focus-visible, .shop-nav a.promo:active { color: var(--text); }
+:root[data-theme="dark"] .shop-nav a.promo:hover { color: var(--on-orange); }
 
 .container { max-width: 720px; margin: 0 auto; padding: 20px 14px 40px; }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px 20px;
-  margin-bottom: 16px;
-}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; margin-bottom: 16px; }
 
-h1, h2 { font-family: var(--font-title); font-weight: 600; line-height: 1.2; margin: 0 0 12px; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.6rem; }
+h1, h2 { font-weight: 500; line-height: 1.25; margin: 0 0 12px; }
+h1 { font-size: 26px; }
+h2 { font-size: 22px; }
+.card-title { font-size: 18px; font-weight: 500; margin: 0 0 12px; }
 
-.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--accent-dark); margin: 0 0 8px; font-weight: 600; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px; color: var(--accent-text); margin: 0 0 8px; font-weight: 600; }
 .lead { color: var(--muted); margin: 0 0 18px; }
-.hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; }
-.note { color: var(--muted); font-size: 0.9rem; text-align: center; }
+.hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.note { color: var(--muted); font-size: 13px; text-align: center; }
+.note.small { text-align: left; }
+.center { text-align: center; }
 
-.btn {
-  font-family: inherit; font-size: 1rem; font-weight: 600;
-  padding: 13px 24px; border-radius: 999px; border: 2px solid var(--accent);
-  cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
-}
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-.btn-secondary { background: transparent; color: var(--accent-dark); }
-.btn-secondary:hover { background: #eef3ee; }
-.btn:focus-visible, .option:focus-within { outline: 3px solid #b9cfba; outline-offset: 2px; }
+/* ---------- Buttons: orange, teal on hover (same as their cart button) ---------- */
+.btn { font-family: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; padding: 12px 24px; border-radius: 999px; border: 2px solid var(--accent); cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+.btn-primary { background: var(--orange); border-color: var(--orange); color: var(--on-orange); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-secondary { background: transparent; color: var(--accent-text); border-color: var(--accent-text); }
+.btn-secondary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:focus-visible, .option:focus-within, .tool-btn:focus-visible, .file-btn:focus-within { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.btn-link { background: none; border: none; color: var(--accent-text); font: inherit; text-decoration: underline; cursor: pointer; padding: 4px 0; margin-bottom: 6px; }
+.btn-link:disabled { opacity: 0.5; }
+.intro-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-.progress-text { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); }
+/* ---------- Questions ---------- */
+.progress-text { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .progress-bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
-.progress-fill { height: 100%; width: 0; background: var(--accent); transition: width 0.25s; }
+.progress-fill { height: 100%; width: 0; background: var(--accent-text); transition: width 0.25s; }
 
 .options { display: grid; gap: 10px; margin-bottom: 14px; }
-.option {
-  display: flex; gap: 12px; align-items: flex-start;
-  border: 1.5px solid var(--line); border-radius: 12px; padding: 14px;
-  cursor: pointer; background: #fff;
-}
-.option:hover { border-color: var(--accent); }
-.option.selected { border-color: var(--accent); background: #f0f5f0; }
-.option input { margin-top: 4px; accent-color: var(--accent-dark); width: 18px; height: 18px; flex-shrink: 0; }
+.option { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; cursor: pointer; background: var(--surface); }
+.option:hover { border-color: var(--accent-text); }
+.option.selected { border-color: var(--accent-text); background: var(--tint); }
+.option input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
 
 .error { color: var(--error); font-weight: 500; margin: 0 0 12px; }
 .nav-buttons { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
 .nav-buttons .btn { flex: 1 1 140px; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: #f0f5f0; color: var(--accent-dark); border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 500; }
-
-.product-list { display: grid; gap: 14px; margin-bottom: 16px; }
-.product-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.product-image { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--line); }
-.product-body { padding: 16px 18px 20px; }
-.step-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-dark); font-weight: 600; margin: 0 0 4px; }
-.product-name { font-family: var(--font-title); font-size: 1.35rem; font-weight: 600; margin: 0 0 2px; }
-.product-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
-.stock-label { display: inline-block; background: #f3e3e0; color: var(--error); font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
-.product-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.product-actions .btn { padding: 11px 18px; font-size: 0.9rem; flex: 1 1 140px; }
-.btn.disabled { opacity: 0.45; pointer-events: none; }
-
-.disclaimer { background: #faf7f2; font-size: 0.88rem; color: var(--muted); }
-.disclaimer p { margin: 0; }
-
-
-@media (min-width: 600px) {
-  .card { padding: 32px 36px; }
-  h1 { font-size: 2.5rem; }
-  .product-card { display: flex; }
-  .product-image { width: 220px; height: auto; min-height: 100%; flex-shrink: 0; }
-  .product-body { flex: 1; }
-}
-
-/* ---- Shop-style navigation (same categories as puraperla.mk) ---- */
-.shop-nav { background: #fff; border-bottom: 1px solid var(--line); display: flex; gap: 6px 22px; justify-content: center; flex-wrap: wrap; padding: 10px 14px; }
-.shop-nav a { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
-.shop-nav a:hover { color: var(--accent-dark); }
-.shop-nav a.promo { font-weight: 700; }
-
-/* ---- Extras ---- */
-.card-title { font-family: var(--font-title); font-size: 1.4rem; margin: 0 0 12px; }
-.why-list { margin: 0; padding-left: 20px; }
-.why-list li { margin-bottom: 4px; }
-.weather-form { display: flex; gap: 10px; margin-bottom: 8px; }
-.weather-form input { flex: 1; min-width: 0; font: inherit; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 999px; }
-.weather-form input:focus { outline: 3px solid #b9cfba; border-color: var(--accent); }
-.weather-form .btn { padding: 12px 20px; }
-.weather-summary { font-weight: 600; margin: 8px 0 4px; }
-.tip-list { background: #f0f5f0; border-radius: 12px; margin: 12px 0; padding: 12px 14px 12px 32px; }
-.tip-list li { margin-bottom: 6px; }
-.tip-list li:last-child { margin-bottom: 0; }
-.btn-link { background: none; border: none; color: var(--accent-dark); font: inherit; font-size: 0.9rem; text-decoration: underline; cursor: pointer; padding: 4px 0; margin-bottom: 6px; }
-.btn-link:disabled { opacity: 0.5; }
-.weather-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-.weather-day { border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; }
-.uv-small { color: var(--muted); font-size: 0.78rem; }
-.product-image-link { display: block; }
-.product-name a { color: inherit; text-decoration: none; }
-.product-name a:hover { color: var(--accent-dark); }
-.credit { font-size: 0.75rem; color: var(--muted); margin: 8px 0 0; }
-.center { text-align: center; }
 .extras { margin-bottom: 4px; }
 
-@media print {
-  .site-header, .shop-nav, .site-footer, .nav-buttons, #weather-card, #why-card, .product-actions, #share-status { display: none !important; }
-  body { background: #fff; }
-  .card, .product-card { border: 1px solid #ccc; break-inside: avoid; }
-}
+.ai-banner { background: var(--tint); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 13px; }
+.ai-badge { margin: 0 0 10px; }
 
-/* ---- Footer (same sections as puraperla.mk) ---- */
-.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; padding: 32px 16px 20px; }
+/* ---------- Photo import ---------- */
+.consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; cursor: pointer; }
+.consent input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
+.photo-pick { margin-bottom: 8px; }
+.file-btn { cursor: pointer; }
+.photo-preview { display: block; max-width: 240px; max-height: 240px; border-radius: 12px; margin-top: 12px; border: 1px solid var(--line); }
+
+/* ---------- Result ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--tint); color: var(--accent-text); border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 500; display: inline-block; }
+
+.product-list { display: grid; gap: 14px; margin-bottom: 16px; }
+.product-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.product-image-link { display: block; }
+.product-image { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--line); }
+.product-body { padding: 16px 18px 20px; }
+.step-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-text); font-weight: 600; margin: 0 0 4px; }
+.product-name { font-size: 15px; font-weight: 500; margin: 0 0 2px; }
+.product-name a { color: var(--muted); text-decoration: none; }
+.product-name a:hover { color: var(--orange); }
+.product-meta { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.stock-label { display: inline-block; background: rgba(179, 71, 61, 0.14); color: var(--error); font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; }
+.product-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.product-actions .btn { padding: 10px 18px; font-size: 13px; flex: 1 1 140px; }
+.btn.disabled { opacity: 0.45; pointer-events: none; }
+
+.why-list { margin: 0; padding-left: 20px; }
+.why-list li { margin-bottom: 4px; }
+.disclaimer { background: var(--footer-bg); color: var(--muted); font-size: 13px; }
+.disclaimer p { margin: 0; }
+
+/* ---------- Weather ---------- */
+.weather-form { display: flex; gap: 10px; margin-bottom: 8px; }
+.weather-form input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--bg); padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 999px; }
+.weather-form input:focus { outline: 3px solid var(--accent-text); border-color: transparent; }
+.weather-form .btn { padding: 12px 20px; }
+.weather-summary { font-weight: 600; margin: 8px 0 4px; }
+.tip-list { background: var(--tint); border-radius: 12px; margin: 12px 0; padding: 12px 14px 12px 32px; }
+.tip-list li { margin-bottom: 6px; }
+.tip-list li:last-child { margin-bottom: 0; }
+.weather-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.weather-day { border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.uv-small { color: var(--muted); font-size: 12px; }
+.credit { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+
+/* ---------- Footer (same sections as puraperla.mk) ---------- */
+.site-footer { background: var(--footer-bg); color: var(--muted); font-size: 14px; letter-spacing: 0.5px; padding: 32px 16px 20px; }
 .footer-grid { max-width: 1000px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: 1fr; }
 .footer-logo { height: 48px; width: auto; }
-.site-footer h4 { font-family: var(--font-title); color: var(--text); font-size: 1.15rem; margin: 0 0 10px; }
-.site-footer h4.follow { margin-top: 16px; }
+.site-footer h4 { font-size: 16px; font-weight: 500; color: var(--text); margin: 0 0 20px; }
+.site-footer h4.follow { margin-top: 24px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { margin-bottom: 6px; }
 .site-footer p { margin: 0 0 6px; }
 .site-footer a { color: var(--muted); text-decoration: none; }
-.site-footer a:hover { color: var(--accent-dark); }
-.footer-label { color: var(--text); font-weight: 600; font-size: 0.8rem; margin-top: 10px !important; }
+.site-footer a:hover, .site-footer a:focus-visible, .site-footer a:active { color: var(--orange); }
+#map-link:hover, #map-link:focus-visible, #map-link:active { color: var(--accent-text); text-decoration: underline; }
+.footer-label { color: var(--text); font-weight: 600; font-size: 13px; margin-top: 10px !important; }
 .footer-bottom { max-width: 1000px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .footer-bottom p { margin: 0; }
 .payments { display: flex; align-items: center; gap: 12px; }
 .payments img { height: 28px; width: auto; }
 .payments img.cod { height: 32px; }
+
+@media (min-width: 600px) {
+  .card { padding: 32px 36px; }
+  h1 { font-size: 32px; }
+  .product-card { display: flex; }
+  .product-image-link { width: 220px; flex-shrink: 0; }
+  .product-image { height: 100%; min-height: 200px; }
+  .product-body { flex: 1; }
+}
 @media (min-width: 700px) { .footer-grid { grid-template-columns: 1.1fr 1fr 1fr 1.3fr; } }
+
+/* ---------- Print: always light, only the routine ---------- */
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --text: #232323; --muted: #444; --line: #ccc; --accent-text: #04626c; --tint: #eaf3f4; }
+  .site-header, .shop-nav, .site-footer, .nav-buttons, #weather-card, #why-card, .product-actions, #share-status { display: none !important; }
+  body { background: #fff; color: #232323; }
+}

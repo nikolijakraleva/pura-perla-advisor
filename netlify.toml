@@ -1,0 +1,4 @@
+# Netlify settings. The website is plain files in this folder; functions are in netlify/functions.
+[build]
+  publish = "."
+  functions = "netlify/functions"
