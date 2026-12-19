@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pura Perla – Советник за нега на кожата</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="https://puraperla.mk/" class="logo-link" target="_blank" rel="noopener">
+      <img src="https://puraperla.mk/image/catalog/logo_puraperla.png" alt="Pura Perla" class="logo">
+    </a>
+  </header>
+
+  <nav class="shop-nav" aria-label="Pura Perla продавница">
+    <a href="https://puraperla.mk/index.php?route=product/category&path=1" target="_blank" rel="noopener">Лице</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=2" target="_blank" rel="noopener">Тело</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=3" target="_blank" rel="noopener">Коса</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=4" target="_blank" rel="noopener">Мајка + Бебе</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=5" target="_blank" rel="noopener">За Него</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=6" target="_blank" rel="noopener">Сапуни</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=8" target="_blank" rel="noopener">Парфеми</a>
+    <a href="https://puraperla.mk/index.php?route=product/category&path=7" target="_blank" rel="noopener" class="promo">Промоции</a>
+  </nav>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <p class="eyebrow">Clean Skin Ritual Advisor</p>
+      <h1>Која нега е вистинска за вашата кожа?</h1>
+      <p class="lead">Одговорете на неколку кратки прашања и добијте рутина од природни, рачно изработени производи на Pura Perla.</p>
+      <button id="start-btn" class="btn btn-primary" type="button">Започнете</button>
+    </section>
+
+    <section id="question-screen" class="card" hidden>
+      <div class="progress-wrap">
+        <p id="progress-text" class="progress-text"></p>
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <p id="question-group" class="eyebrow"></p>
+      <h2 id="question-text"></h2>
+      <p id="question-hint" class="hint"></p>
+      <div id="options" class="options"></div>
+      <p id="error-msg" class="error" role="alert" hidden></p>
+      <div class="nav-buttons">
+        <button id="back-btn" class="btn btn-secondary" type="button">Назад</button>
+        <button id="next-btn" class="btn btn-primary" type="button">Следно</button>
+      </div>
+    </section>
+
+    <section id="result-screen" hidden>
+      <div class="card">
+        <p class="eyebrow">Вашата рутина</p>
+        <h2 id="result-title"></h2>
+        <p id="result-note" class="lead"></p>
+        <div id="profile" class="chips"></div>
+      </div>
+      <div id="product-list" class="product-list"></div>
+      <p id="missing-note" class="note" hidden></p>
+
+      <div class="card" id="why-card">
+        <p class="eyebrow">Зошто оваа рутина?</p>
+        <p id="why-intro" class="lead"></p>
+        <ul id="why-list" class="why-list"></ul>
+      </div>
+
+      <div class="card" id="weather-card">
+        <p class="eyebrow">Совет за денес</p>
+        <h3 class="card-title">Времето и вашата кожа</h3>
+        <div class="weather-form">
+          <input id="city-input" type="text" placeholder="Вашиот град, на пр. Скопје" aria-label="Град" autocomplete="off">
+          <button id="weather-btn" class="btn btn-primary" type="button">Прикажи</button>
+        </div>
+        <button id="locate-btn" class="btn-link" type="button">Користи ја мојата локација</button>
+        <p id="weather-status" class="hint" role="status"></p>
+        <p id="weather-summary" class="weather-summary" hidden></p>
+        <div id="weather-stats" class="chips" hidden></div>
+        <ul id="weather-tips" class="tip-list" hidden></ul>
+        <div id="weather-days" class="weather-days" hidden></div>
+        <p class="credit">Weather data by Open-Meteo.com</p>
+      </div>
+      <div class="card disclaimer">
+        <p>Овој советник дава општи предлози за нега, не медицински совет. За проблеми со кожата, консултирајте дерматолог.</p>
+      </div>
+      <div class="nav-buttons extras">
+        <button id="print-btn" class="btn btn-secondary" type="button">Испечати</button>
+        <button id="share-btn" class="btn btn-secondary" type="button">Сподели ја рутината</button>
+      </div>
+      <p id="share-status" class="hint center" role="status"></p>
+      <div class="nav-buttons">
+        <button id="edit-btn" class="btn btn-secondary" type="button">Промени одговори</button>
+        <button id="restart-btn" class="btn btn-primary" type="button">Почни одново</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="https://puraperla.mk/" target="_blank" rel="noopener">
+          <img src="https://puraperla.mk/image/catalog/logo_puraperla.png" alt="Pura Perla" class="footer-logo">
+        </a>
+      </div>
+      <div class="footer-col">
+        <h4>Информации</h4>
+        <ul>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=4" target="_blank" rel="noopener">За Нас</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=6" target="_blank" rel="noopener">Информации за испорака</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=3" target="_blank" rel="noopener">Политика за приватност</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=5" target="_blank" rel="noopener">Услови и правила</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=8" target="_blank" rel="noopener">Политика на поврат на средства</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/information&information_id=9" target="_blank" rel="noopener">Политика за колачиња</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Сметка</h4>
+        <ul>
+          <li><a href="https://puraperla.mk/index.php?route=account/account" target="_blank" rel="noopener">Моја сметка</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=product/special" target="_blank" rel="noopener">Акција</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=account/order" target="_blank" rel="noopener">Историја на нарачки</a></li>
+          <li><a href="https://puraperla.mk/index.php?route=information/contact" target="_blank" rel="noopener">Контактирајте не</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Информации за продавница</h4>
+        <p class="footer-label">Адреса на компанијата</p>
+        <p><a id="map-link" href="https://www.google.com/maps/search/?api=1&query=%D0%9E%D1%80%D1%86%D0%B5%20%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE%D0%B2%20107%2C%20%D0%94%D0%B5%D0%B1%D0%B0%D1%80%20%D0%9C%D0%B0%D0%B0%D0%BB%D0%BE%2C%20%D0%A1%D0%BA%D0%BE%D0%BF%D1%98%D0%B5" target="_blank" rel="noopener">Орце Николов 107, Дебар Маало, кај Боемска</a></p>
+        <p class="footer-label">Контакт за прашања</p>
+        <p><a href="mailto:info@puraperla.mk">info@puraperla.mk</a></p>
+        <p class="footer-label">Контакт на компанијата</p>
+        <p>+389 70 856 574</p>
+        <h4 class="follow">Следете не</h4>
+        <p>
+          <a href="https://www.facebook.com/profile.php?id=100063641497036" target="_blank" rel="noopener">Facebook</a> ·
+          <a href="https://www.instagram.com/pura_perla/" target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Pura Perla © 2026. Сите права задржани.</p>
+      <div class="payments">
+        <a href="https://postexpress.mk/" target="_blank" rel="noopener"><img src="https://puraperla.mk/image/cache/catalog/Payment/postexpress-44x30.png" alt="Post Express"></a>
+        <img src="https://puraperla.mk/image/catalog/cash-on-delivery.png" alt="Плаќање при достава" class="cod">
+      </div>
+    </div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="questions.js"></script>
+  <script src="rules.js"></script>
+  <script src="data.js"></script>
+  <script src="test-cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
