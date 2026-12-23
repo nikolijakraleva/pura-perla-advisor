@@ -387,3 +387,4 @@ h2 { font-size: 22px; }
   .hero-card { width: 100%; grid-template-columns: minmax(0, 1fr); }
   #question-screen, #result-screen > .card { max-width: none; }
 }
+
